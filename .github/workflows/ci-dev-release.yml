@@ -231,7 +231,7 @@ jobs:
           mkdir -p artifacts
           (
             cd artifacts.tmp/artifacts-python-sdk
-            for file in *"${version}a"*.whl ; do
+            for file in *"${version}"*.whl ; do
               if [[ -e "$file" ]]; then
                  stat "$file"
                  mv -vT "$file" "../../artifacts/sdk-python-${file}"
