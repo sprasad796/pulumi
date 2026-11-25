@@ -464,7 +464,7 @@ func InstallDependencies(ctx context.Context, cwd, venvDir string, useLanguageVe
 			return fmt.Errorf("virtual environment path must be absolute: %s", venvDir)
 		}
 
-		cmd, err := Command(ctx, "-m", "venv", venvDir)
+		cmd, err := Command(ctx, "-m", "venv", "--upgrade-deps", venvDir)
 		if err != nil {
 			return err
 		}
@@ -476,6 +476,18 @@ func InstallDependencies(ctx context.Context, cwd, venvDir string, useLanguageVe
 		}
 
 		printmsg("Finished creating virtual environment")
+
+		// Make sure pip is available in the new virtual environment before
+		// trying to use it to install or upgrade packages.
+		ensurepipCmd := VirtualEnvCommand(venvDir, "python", "-m", "ensurepip", "--upgrade")
+		ensurepipCmd.Dir = cwd
+		ensurepipCmd.Env = ActivateVirtualEnv(os.Environ(), venvDir)
+		if output, err := ensurepipCmd.CombinedOutput(); err != nil {
+			if len(output) > 0 {
+				fmt.Fprintf(errorWriter, "%s\n", string(output))
+			}
+			return fmt.Errorf("bootstrapping pip in virtual environment at %q: %w", venvDir, err)
+		}
 	}
 
 	runPipInstall := func(errorMsg string, arg ...string) error {
