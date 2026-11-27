@@ -2,7 +2,8 @@ name: Download Pulumi Cron
 "on":
   workflow_dispatch: {}
   schedule:
-    - cron: 0 5 * * *
+    - cron: '0 5 * * *'
+      timezone: 'America/New_York'
 
 defaults:
   run:
