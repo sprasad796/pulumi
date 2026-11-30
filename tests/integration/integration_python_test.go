@@ -2046,7 +2046,10 @@ func TestPythonComponentProviderRun(t *testing.T) {
 					require.NoError(t, err, "%s failed with: %s", cmd.String(), string(out))
 					return nil
 				},
-				Dir:             filepath.Join("component_provider", "python", "component-provider-host"),
+				Dir: filepath.Join("component_provider", "python", "component-provider-host"),
+				Dependencies: []string{
+					filepath.Join("..", "..", "sdk", "python"),
+				},
 				RelativeWorkDir: runtime,
 				ExtraRuntimeValidation: func(t *testing.T, stack integration.RuntimeValidationStackInfo) {
 					urn, err := resource.ParseURN(stack.Outputs["urn"].(string))
@@ -2438,8 +2441,11 @@ func TestPythonComponentProviderResourceReference(t *testing.T) {
 func TestPythonComponentProviderInComponentProvider(t *testing.T) {
 	pulumiHome := t.TempDir()
 	integration.ProgramTest(t, &integration.ProgramTestOptions{
-		PulumiHomeDir:   pulumiHome,
-		Dir:             filepath.Join("component_provider", "python", "component-in-component"),
+		PulumiHomeDir: pulumiHome,
+		Dir:           filepath.Join("component_provider", "python", "component-in-component"),
+		Dependencies: []string{
+			filepath.Join("..", "..", "sdk", "python"),
+		},
 		RelativeWorkDir: "program",
 		PrepareProject: func(info *engine.Projinfo) error {
 			providerNestedPath := filepath.Join(info.Root, "..", "provider-nested")

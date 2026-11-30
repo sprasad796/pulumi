@@ -212,8 +212,10 @@ func testConstructMethodsResources(t *testing.T, lang string, dependencies ...st
 				{Package: "testcomponent", Path: filepath.Join(testDir, test.componentDir)},
 			}
 			integration.ProgramTest(t, &integration.ProgramTestOptions{
-				Dir:            filepath.Join(testDir, lang),
-				Dependencies:   dependencies,
+				Dir: filepath.Join(testDir, lang),
+				Dependencies: []string{
+					filepath.Join("..", "..", "sdk"),
+				},
 				LocalProviders: localProviders,
 				Quick:          true,
 				ExtraRuntimeValidation: func(t *testing.T, stackInfo integration.RuntimeValidationStackInfo) {
