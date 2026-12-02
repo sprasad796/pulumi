@@ -3186,7 +3186,7 @@ func TestNodejsComponentProviderRun(t *testing.T) {
 	t.Parallel()
 
 	//nolint:paralleltest // t.Parallel is called by integration.ProgramTest
-	for _, runtime := range []string{"yaml", "nodejs-pnpm", "nodejs-npm"} {
+	for _, runtime := range []string{"yaml", "python", "nodejs-pnpm", "nodejs-npm"} {
 		t.Run(runtime, func(t *testing.T) {
 			// Each subtest needs its own PULUMI_HOME to avoid race conditions when
 			// multiple subtests concurrently download and install the same provider
