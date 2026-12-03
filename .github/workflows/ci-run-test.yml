@@ -71,6 +71,7 @@ defaults:
     shell: bash
 
 env:
+  OTEL_EXPORTER_OTLP_ENDPOINT: grpc://127.0.0.1:4317
   PULUMI_VERSION: ${{ inputs.version }}
   PULUMI_TEST_USE_NPM: "true"
   PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_PROD_ACCESS_TOKEN }}

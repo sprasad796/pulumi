@@ -1466,7 +1466,7 @@ requires-dist = [
     { name = "opentelemetry-sdk", specifier = ">=1.20.0" },
     { name = "packaging", specifier = ">=26.0" },
     { name = "protobuf", specifier = ">=3.20.3,<7" },
-    { name = "pyyaml", specifier = "~=6.0" },
+    { name = "pyyaml", specifier = ">=3.0" },
     { name = "semver", specifier = "~=3.0" },
     { name = "typing-extensions", specifier = ">=4.11,<5" },
 ]

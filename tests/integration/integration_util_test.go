@@ -23,6 +23,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -211,10 +212,20 @@ func testConstructMethodsResources(t *testing.T, lang string, dependencies ...st
 			localProviders := []integration.LocalDependency{
 				{Package: "testcomponent", Path: filepath.Join(testDir, test.componentDir)},
 			}
+			_, sourceFile, _, ok := runtime.Caller(0)
+			if !ok {
+				t.Fatal("could not determine source file path")
+			}
+
+			repoRoot, err := filepath.Abs(filepath.Join(filepath.Dir(sourceFile), "..", ".."))
+			if err != nil {
+				t.Fatal(err)
+			}
+
 			integration.ProgramTest(t, &integration.ProgramTestOptions{
 				Dir: filepath.Join(testDir, lang),
 				Dependencies: []string{
-					filepath.Join("..", "..", "sdk"),
+					filepath.Join(repoRoot, "sdk"),
 				},
 				LocalProviders: localProviders,
 				Quick:          true,
